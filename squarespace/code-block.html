@@ -1,0 +1,865 @@
+<!-- SQUARESPACE START -->
+<style>
+  .rp-preview-body { margin: 0; background: #f6f1ea; }
+  #rp-scheduler {
+    --rp-burgundy: #560e10;
+    --rp-amber: #b45f06;
+    --rp-field: #1f6f78;
+    --rp-ink: #1a1412;
+    --rp-muted: #6b5d54;
+    --rp-line: #e4d8cc;
+    --rp-paper: #fffdfa;
+    --rp-wash: #efe6dc;
+    --rp-bg: #f6f1ea;
+    box-sizing: border-box;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 0 48px;
+    color: var(--rp-ink);
+    background: var(--rp-bg);
+    font-family: "Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: left;
+    position: relative;
+    overflow: visible;
+  }
+  #rp-scheduler *, #rp-scheduler *::before, #rp-scheduler *::after { box-sizing: border-box; }
+  #rp-scheduler h1, #rp-scheduler h2, #rp-scheduler h3, #rp-scheduler p, #rp-scheduler ul, #rp-scheduler button {
+    margin: 0;
+    padding: 0;
+    font-family: inherit !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+  #rp-scheduler button { cursor: pointer; border: 0; background: none; color: inherit; }
+  .rp-top {
+    background: var(--rp-burgundy);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .rp-brand { display: flex; align-items: center; gap: 12px; }
+  .rp-mark {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  }
+  .rp-brand-name {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-size: 20px !important;
+    font-style: italic;
+    line-height: 1.1 !important;
+  }
+  .rp-brand-sub {
+    margin-top: 4px !important;
+    font-size: 11px !important;
+    letter-spacing: .22em !important;
+    text-transform: uppercase !important;
+    color: rgba(255,255,255,.72) !important;
+  }
+  .rp-stripe { height: 4px; background: linear-gradient(90deg, #b45f06, #b8e5eb, #b45f06); }
+  .rp-wrap { padding: 28px 20px 0; }
+  .rp-hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 24px; }
+  .rp-kicker {
+    font-size: 11px !important;
+    letter-spacing: .22em !important;
+    text-transform: uppercase !important;
+    color: var(--rp-muted) !important;
+    margin-bottom: 6px !important;
+  }
+  .rp-title {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-style: italic;
+    font-size: 36px !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    color: var(--rp-ink) !important;
+  }
+  .rp-lede { max-width: 640px; margin-top: 8px !important; color: var(--rp-muted) !important; font-size: 15px !important; }
+  .rp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rp-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 36px; padding: 0 14px; border-radius: 8px;
+    font-size: 14px !important; font-weight: 600 !important;
+    border: 1px solid transparent !important;
+  }
+  .rp-btn-primary { background: var(--rp-burgundy) !important; color: #fbf7f2 !important; }
+  .rp-btn-primary:hover { background: #3f090b !important; }
+  .rp-btn-outline { background: #fff !important; color: var(--rp-ink) !important; border-color: var(--rp-line) !important; }
+  .rp-btn-outline:hover { background: var(--rp-wash) !important; }
+  .rp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .rp-card {
+    background: var(--rp-paper);
+    border: 1px solid var(--rp-line);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .rp-card h3 {
+    font-size: 16px !important;
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+  }
+  .rp-kpi-label {
+    font-size: 11px !important;
+    letter-spacing: .16em !important;
+    text-transform: uppercase !important;
+    color: var(--rp-muted) !important;
+  }
+  .rp-kpi-value {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-size: 28px !important;
+    margin: 8px 0 4px !important;
+  }
+  .rp-kpi-hint { font-size: 13px !important; color: var(--rp-muted) !important; }
+  .rp-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .rp-stack { display: flex; flex-direction: column; gap: 16px; }
+  .rp-job {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; border: 1px solid var(--rp-line); border-radius: 10px; padding: 10px 12px;
+    background: #fff; width: 100%; text-align: left;
+  }
+  .rp-job:hover { background: var(--rp-wash); }
+  .rp-job-name { font-weight: 600; font-size: 14px !important; }
+  .rp-job-meta { font-size: 13px !important; color: var(--rp-muted) !important; }
+  .rp-flags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rp-badge {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: 999px; font-size: 11px !important; font-weight: 600 !important;
+    border: 1px solid transparent;
+  }
+  .rp-L1 { background: #efe6dc; color: #6b3f1d; }
+  .rp-L2 { background: #f3e0c7; color: #8a4b05; }
+  .rp-L3 { background: #d9eef1; color: #1f6f78; }
+  .rp-L4 { background: #560e10; color: #fff; }
+  .rp-L5 { background: #e8e4df; color: #4b433d; }
+  .rp-locked { background: #27272a; color: #fff; }
+  .rp-unlocked { background: #fff; color: var(--rp-ink); border-color: var(--rp-line); }
+  .rp-complete { background: #d1fae5; color: #065f46; }
+  .rp-risk { background: #fee2e2; color: #991b1b; }
+  .rp-S { background: #560e10; color: #fff; border-radius: 6px; }
+  .rp-F { background: #1f6f78; color: #fff; border-radius: 6px; }
+  .rp-SF { background: #b45f06; color: #fff; border-radius: 6px; }
+  .rp-empty { color: var(--rp-muted); font-size: 14px !important; }
+  .rp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rp-list button { text-align: left; font-weight: 600; font-size: 14px !important; }
+  .rp-list button:hover { text-decoration: underline; }
+  .rp-cal-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+  .rp-cal-title {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-style: italic; font-size: 26px !important;
+  }
+  .rp-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .rp-day {
+    background: var(--rp-paper);
+    border: 1px solid var(--rp-line);
+    border-radius: 14px;
+    padding: 14px 12px;
+    min-height: 180px;
+  }
+  .rp-day-today { box-shadow: 0 0 0 2px var(--rp-burgundy); }
+  .rp-day-over { box-shadow: 0 0 0 2px #e11d48; }
+  .rp-day-wd { font-size: 11px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--rp-muted); }
+  .rp-day-dt { font-family: "Playfair Display", Georgia, serif !important; font-size: 20px !important; margin: 2px 0 8px !important; }
+  .rp-chip {
+    display: block; width: 100%; text-align: left;
+    border: 1px solid var(--rp-line); border-radius: 8px;
+    padding: 8px; margin-top: 8px; background: #fff;
+  }
+  .rp-chip:hover { background: var(--rp-wash); }
+  .rp-toast {
+    display: none;
+    margin: 12px 20px 0;
+    background: var(--rp-burgundy);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(86, 14, 16, .18);
+  }
+  .rp-toast.rp-show { display: block; }
+  .rp-modal-bg {
+    position: fixed; inset: 0; background: rgba(26,20,18,.45);
+    z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .rp-modal {
+    background: var(--rp-paper); border-radius: 16px; padding: 22px;
+    width: min(520px, 100%); max-height: 90vh; overflow: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+  }
+  .rp-modal h2 {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-size: 24px !important; font-style: italic; margin-bottom: 8px !important;
+  }
+  .rp-field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .rp-field span { font-size: 13px !important; font-weight: 600 !important; }
+  .rp-field input, .rp-field select, .rp-field textarea {
+    height: 36px; border: 1px solid var(--rp-line); border-radius: 8px;
+    padding: 0 10px; font: inherit; width: 100%; background: #fff; color: var(--rp-ink);
+  }
+  .rp-field textarea { height: 72px; padding: 8px 10px; resize: vertical; }
+  .rp-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  .rp-note { font-size: 12px !important; color: var(--rp-muted) !important; margin-top: 10px !important; }
+  @media (max-width: 960px) {
+    .rp-kpis, .rp-grid, .rp-week { grid-template-columns: 1fr 1fr; }
+    .rp-title { font-size: 28px !important; }
+  }
+  @media (max-width: 680px) {
+    .rp-kpis, .rp-grid, .rp-week { grid-template-columns: 1fr; }
+    .rp-top { padding: 12px 14px; }
+    .rp-wrap { padding: 20px 14px 0; }
+  }
+</style>
+<div id="rp-scheduler">
+  <div class="rp-top">
+    <div class="rp-brand">
+      <div class="rp-mark">DR</div>
+      <div>
+        <div class="rp-brand-name">Door Renew</div>
+        <div class="rp-brand-sub">Detroit · Job Scheduler</div>
+      </div>
+    </div>
+  </div>
+  <div class="rp-stripe"></div>
+  <div class="rp-toast" data-toast role="status" aria-live="polite"></div>
+  <div class="rp-wrap" data-root></div>
+</div>
+<script>
+(function () {
+  if (!document.getElementById("rp-fonts")) {
+    var fonts = document.createElement("link");
+    fonts.id = "rp-fonts";
+    fonts.rel = "stylesheet";
+    fonts.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap";
+    document.head.appendChild(fonts);
+  }
+  var root = document.getElementById("rp-scheduler");
+  if (!root) return;
+  var mount = root.querySelector("[data-root]");
+  var STORAGE = "refinishpro-job-scheduler-v1";
+  var ORDER = ["L1", "L2", "L3", "L4", "L5"];
+  var LABELS = {
+    L1: "L1 Quote", L2: "L2 Scheduled", L3: "L3 Communicated",
+    L4: "L4 Started", L5: "L5 Completed"
+  };
+  var COLORS = ["#560E10", "#B45F06", "#1F6F78", "#6B3F1D", "#8C1D2C", "#3D5A1F"];
+  var PAY_LIFE = { p1: "L1", p2: "L4", p3: "L5" };
+  var holidayCache = {};
+  var ui = { anchor: null, toastTimer: null };
+
+  function todayISO() {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+  }
+  function parseISO(iso) {
+    var p = iso.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+  }
+  function toISO(d) { return d.toISOString().slice(0, 10); }
+  function addDays(iso, n) {
+    var d = parseISO(iso);
+    d.setUTCDate(d.getUTCDate() + n);
+    return toISO(d);
+  }
+  function weekday(iso) { return parseISO(iso).getUTCDay(); }
+  function isWeekend(iso) { var d = weekday(iso); return d === 0 || d === 6; }
+  function startOfWeek(iso) {
+    var d = weekday(iso);
+    return addDays(iso, -(d === 0 ? 6 : d - 1));
+  }
+  function startOfMonth(iso) { return iso.slice(0, 7) + "-01"; }
+  function endOfMonth(iso) {
+    var d = parseISO(iso.slice(0, 7) + "-01");
+    d.setUTCMonth(d.getUTCMonth() + 1);
+    d.setUTCDate(0);
+    return toISO(d);
+  }
+  function fmt(iso, opts) {
+    return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "UTC" }, opts)).format(parseISO(iso));
+  }
+  function formatLong(iso) { return fmt(iso, { weekday: "short", month: "short", day: "numeric", year: "numeric" }); }
+  function formatShort(iso) { return fmt(iso, { month: "short", day: "numeric" }); }
+  function formatWeekday(iso) { return fmt(iso, { weekday: "short" }); }
+  function money(cents) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+  }
+  function inRange(iso, a, b) { return iso >= a && iso <= b; }
+  function nthWeekday(year, month, wd, n) {
+    var iso = toISO(new Date(Date.UTC(year, month - 1, 1, 12)));
+    var count = 0;
+    while (iso.indexOf(year + "-" + String(month).padStart(2, "0")) === 0) {
+      if (weekday(iso) === wd) {
+        count += 1;
+        if (count === n) return iso;
+      }
+      iso = addDays(iso, 1);
+    }
+    return iso;
+  }
+  function lastWeekday(year, month, wd) {
+    var iso = endOfMonth(year + "-" + String(month).padStart(2, "0") + "-01");
+    while (iso.indexOf(year + "-" + String(month).padStart(2, "0")) === 0) {
+      if (weekday(iso) === wd) return iso;
+      iso = addDays(iso, -1);
+    }
+    return iso;
+  }
+  function observed(iso) {
+    var d = weekday(iso);
+    if (d === 6) return addDays(iso, -1);
+    if (d === 0) return addDays(iso, 1);
+    return iso;
+  }
+  function fixed(y, m, d) { return toISO(new Date(Date.UTC(y, m - 1, d, 12))); }
+  function holidays(year) {
+    return [
+      [observed(fixed(year, 1, 1)), "New Year's Day"],
+      [nthWeekday(year, 1, 1, 3), "Martin Luther King Jr. Day"],
+      [nthWeekday(year, 2, 1, 3), "Presidents' Day"],
+      [lastWeekday(year, 5, 1), "Memorial Day"],
+      [observed(fixed(year, 6, 19)), "Juneteenth"],
+      [observed(fixed(year, 7, 4)), "Independence Day"],
+      [nthWeekday(year, 9, 1, 1), "Labor Day"],
+      [nthWeekday(year, 10, 1, 2), "Columbus Day"],
+      [observed(fixed(year, 11, 11)), "Veterans Day"],
+      [nthWeekday(year, 11, 4, 4), "Thanksgiving"],
+      [observed(fixed(year, 12, 25)), "Christmas Day"]
+    ];
+  }
+  function holidayName(iso) {
+    var y = Number(iso.slice(0, 4));
+    for (var year = y - 1; year <= y + 1; year += 1) {
+      if (!holidayCache[year]) {
+        holidayCache[year] = {};
+        holidays(year).forEach(function (h) { holidayCache[year][h[0]] = h[1]; });
+      }
+    }
+    return holidayCache[y][iso] || holidayCache[y - 1][iso] || holidayCache[y + 1][iso] || null;
+  }
+  function isWorkday(iso) { return !isWeekend(iso) && !holidayName(iso); }
+  function nextWorkday(from, inclusive) {
+    var cursor = inclusive ? from : addDays(from, 1);
+    for (var i = 0; i < 400; i += 1) {
+      if (isWorkday(cursor)) return cursor;
+      cursor = addDays(cursor, 1);
+    }
+    return cursor;
+  }
+  function lastWorkdayOnOrBefore(iso) {
+    var cursor = iso;
+    for (var i = 0; i < 400; i += 1) {
+      if (isWorkday(cursor)) return cursor;
+      cursor = addDays(cursor, -1);
+    }
+    return cursor;
+  }
+  function workdaysFrom(start, count) {
+    var days = [];
+    var cursor = nextWorkday(start, true);
+    while (days.length < count) {
+      days.push(cursor);
+      cursor = nextWorkday(cursor, false);
+    }
+    return days;
+  }
+  function demand(kind) {
+    if (kind === "S") return { shop: 1, field: 0 };
+    if (kind === "F") return { shop: 0, field: 1 };
+    return { shop: 1, field: 1 };
+  }
+  function staffOutOn(date, timeOff) {
+    return timeOff.reduce(function (sum, t) {
+      return inRange(date, t.startDate, t.endDate) ? sum + t.staffOut : sum;
+    }, 0);
+  }
+  function availableStaff(date, staffCount, timeOff) {
+    if (!isWorkday(date)) return 0;
+    return Math.max(0, staffCount - staffOutOn(date, timeOff));
+  }
+  function expandSchedule(seq, start) {
+    return workdaysFrom(start, seq.length).map(function (date, i) {
+      return { date: date, kind: seq[i] };
+    });
+  }
+  function applyStart(job, start) {
+    if (!start) return Object.assign({}, job, { startDate: null, scheduledDays: [] });
+    var days = expandSchedule(job.sequence, start);
+    return Object.assign({}, job, { startDate: days[0] ? days[0].date : start, scheduledDays: days });
+  }
+  function idx(l) { return ORDER.indexOf(l); }
+  function isLocked(job) { return idx(job.lifecycle) >= idx("L3"); }
+  function isComplete(job) { return job.lifecycle === "L5" && job.payments.p1.paid && job.payments.p2.paid && job.payments.p3.paid; }
+  function isDue(job, key) { return idx(job.lifecycle) >= idx(PAY_LIFE[key]); }
+  function jobEnd(job) {
+    return job.scheduledDays.length ? job.scheduledDays[job.scheduledDays.length - 1].date : null;
+  }
+  function jobStart(job) {
+    return job.scheduledDays.length ? job.scheduledDays[0].date : job.startDate;
+  }
+  function atRisk(job) {
+    var end = jobEnd(job);
+    if (!end) return job.lifecycle !== "L5";
+    return end > job.deliveryDate;
+  }
+  function defaultPayments(q) {
+    var p1 = Math.round(q * 0.5);
+    var p2 = Math.round(q * 0.25);
+    return {
+      p1: { amountCents: p1, paid: false, paidDate: null },
+      p2: { amountCents: p2, paid: false, paidDate: null },
+      p3: { amountCents: q - p1 - p2, paid: false, paidDate: null }
+    };
+  }
+  function jobsOnDate(jobs, date) {
+    var out = [];
+    jobs.forEach(function (job) {
+      job.scheduledDays.forEach(function (day) {
+        if (day.date === date) out.push(Object.assign({}, job, { kind: day.kind }));
+      });
+    });
+    return out;
+  }
+  function occupancy(jobs, staffCount, timeOff, start, end) {
+    var map = {};
+    var cursor = start;
+    while (cursor <= end) {
+      var hol = holidayName(cursor);
+      var weekend = isWeekend(cursor);
+      var work = isWorkday(cursor);
+      var avail = availableStaff(cursor, staffCount, timeOff);
+      map[cursor] = { date: cursor, shop: 0, field: 0, available: avail, used: 0, holiday: hol, weekend: weekend, workday: work, overstaffed: false };
+      cursor = addDays(cursor, 1);
+    }
+    jobs.forEach(function (job) {
+      job.scheduledDays.forEach(function (day) {
+        var cur = map[day.date];
+        if (!cur) return;
+        var extra = demand(day.kind);
+        cur.shop += extra.shop;
+        cur.field += extra.field;
+        cur.used = cur.shop + cur.field;
+        cur.overstaffed = cur.used > cur.available;
+      });
+    });
+    return map;
+  }
+  function attributed(job, key) {
+    if (key === "p1") return job.acceptedDate;
+    if (key === "p2") return jobStart(job) || job.acceptedDate;
+    return jobEnd(job) || job.deliveryDate;
+  }
+  function revenueInRange(jobs, start, end) {
+    var income = 0, scheduled = 0;
+    jobs.forEach(function (job) {
+      ["p1", "p2", "p3"].forEach(function (key) {
+        var pay = job.payments[key];
+        if (pay.amountCents <= 0) return;
+        if (pay.paid) {
+          var d = pay.paidDate || attributed(job, key);
+          if (inRange(d, start, end)) income += pay.amountCents;
+          return;
+        }
+        if (!isDue(job, key)) return;
+        var sd = attributed(job, key);
+        if (inRange(sd, start, end)) scheduled += pay.amountCents;
+      });
+    });
+    return { income: income, scheduled: scheduled };
+  }
+  function outstanding(jobs) {
+    var sum = 0;
+    jobs.forEach(function (job) {
+      ["p1", "p2", "p3"].forEach(function (key) {
+        var pay = job.payments[key];
+        if (!pay.paid && isDue(job, key)) sum += pay.amountCents;
+      });
+    });
+    return sum;
+  }
+  function canFit(seq, start, occ, staffCount, timeOff) {
+    var days = workdaysFrom(start, seq.length);
+    for (var i = 0; i < days.length; i += 1) {
+      var extra = demand(seq[i]);
+      var existing = occ[days[i]] || { shop: 0, field: 0, available: availableStaff(days[i], staffCount, timeOff) };
+      if (existing.shop + extra.shop + existing.field + extra.field > existing.available) return false;
+    }
+    return true;
+  }
+  function placeInto(seq, start, occ, staffCount, timeOff) {
+    var days = expandSchedule(seq, start);
+    days.forEach(function (day) {
+      var extra = demand(day.kind);
+      var existing = occ[day.date] || { shop: 0, field: 0, available: availableStaff(day.date, staffCount, timeOff) };
+      occ[day.date] = {
+        shop: existing.shop + extra.shop,
+        field: existing.field + extra.field,
+        available: existing.available
+      };
+    });
+    return days;
+  }
+  function searchStarts(from, until) {
+    var starts = [];
+    var cursor = nextWorkday(from, true);
+    while (cursor <= until) {
+      starts.push(cursor);
+      cursor = nextWorkday(cursor, false);
+    }
+    return starts;
+  }
+  function estimateSchedule(state) {
+    var asOf = todayISO();
+    var horizonEnd = addDays(asOf, 180);
+    var occ = {};
+    var skippedLocked = 0;
+    var jobs = state.jobs.map(function (job) {
+      return Object.assign({}, job, { scheduledDays: job.scheduledDays.slice() });
+    });
+    jobs.forEach(function (job) {
+      if (!isLocked(job) || !job.scheduledDays.length) return;
+      skippedLocked += 1;
+      job.scheduledDays.forEach(function (day) {
+        var extra = demand(day.kind);
+        var existing = occ[day.date] || { shop: 0, field: 0, available: availableStaff(day.date, state.staffCount, state.timeOff) };
+        occ[day.date] = {
+          shop: existing.shop + extra.shop,
+          field: existing.field + extra.field,
+          available: existing.available
+        };
+      });
+    });
+    var unlocked = jobs.filter(function (j) { return !isLocked(j); }).sort(function (a, b) {
+      return a.deliveryDate.localeCompare(b.deliveryDate) || b.quoteCents - a.quoteCents;
+    });
+    var placed = 0;
+    var warnings = [];
+    unlocked.forEach(function (job) {
+      var chosen = null;
+      var dueStarts = searchStarts(asOf, lastWorkdayOnOrBefore(job.deliveryDate));
+      for (var i = 0; i < dueStarts.length; i += 1) {
+        var end = workdaysFrom(dueStarts[i], job.sequence.length).pop();
+        if (!end || end > job.deliveryDate) continue;
+        if (canFit(job.sequence, dueStarts[i], occ, state.staffCount, state.timeOff)) {
+          chosen = placeInto(job.sequence, dueStarts[i], occ, state.staffCount, state.timeOff);
+          break;
+        }
+      }
+      if (!chosen) {
+        var fallback = searchStarts(asOf, horizonEnd);
+        for (var k = 0; k < fallback.length; k += 1) {
+          if (canFit(job.sequence, fallback[k], occ, state.staffCount, state.timeOff)) {
+            chosen = placeInto(job.sequence, fallback[k], occ, state.staffCount, state.timeOff);
+            break;
+          }
+        }
+      }
+      if (!chosen) {
+        job.startDate = null;
+        job.scheduledDays = [];
+        warnings.push(job.customerName + " could not be placed.");
+        return;
+      }
+      job.startDate = chosen[0].date;
+      job.scheduledDays = chosen;
+      placed += 1;
+      if (chosen[chosen.length - 1].date > job.deliveryDate) {
+        warnings.push(job.customerName + " is after promised delivery.");
+      }
+    });
+    return { jobs: jobs, placed: placed, skippedLocked: skippedLocked, warnings: warnings };
+  }
+  function createSeed(today) {
+    var weekStart = startOfWeek(today);
+    var lastWeek = addDays(weekStart, -7);
+    var nextWeek = addDays(weekStart, 7);
+    var inTwo = addDays(weekStart, 14);
+    var inThree = addDays(weekStart, 21);
+    function job(partial) {
+      var base = Object.assign({
+        phone: "", email: "", address: "", notes: "",
+        startDate: null, scheduledDays: [], createdAt: partial.acceptedDate, updatedAt: partial.acceptedDate
+      }, partial);
+      return partial.startDate ? applyStart(base, partial.startDate) : base;
+    }
+    return {
+      version: 1,
+      staffCount: 4,
+      timeOff: [{ id: "off-jordan-thu-fri", startDate: addDays(weekStart, 10), endDate: addDays(weekStart, 11), staffOut: 1, reason: "vacation", note: "Jordan PTO" }],
+      jobs: [
+        job({ id: "job-complete-chen", number: "DR-1042", customerName: "Priya Chen", lifecycle: "L5", quoteCents: 280000, deliveryDate: addDays(lastWeek, 4), acceptedDate: addDays(lastWeek, -10), sequence: ["F", "S", "S", "F"], startDate: lastWeek, color: COLORS[0], payments: { p1: { amountCents: 140000, paid: true, paidDate: addDays(lastWeek, -10) }, p2: { amountCents: 70000, paid: true, paidDate: lastWeek }, p3: { amountCents: 70000, paid: true, paidDate: addDays(lastWeek, 4) } } }),
+        job({ id: "job-started-owens", number: "DR-1048", customerName: "Marcus Owens", lifecycle: "L4", quoteCents: 420000, deliveryDate: addDays(weekStart, 4), acceptedDate: addDays(weekStart, -12), sequence: ["F", "SF", "S", "F"], startDate: weekStart, color: COLORS[1], payments: { p1: { amountCents: 210000, paid: true, paidDate: addDays(weekStart, -12) }, p2: { amountCents: 105000, paid: false, paidDate: null }, p3: { amountCents: 105000, paid: false, paidDate: null } } }),
+        job({ id: "job-locked-nguyen", number: "DR-1051", customerName: "Linh Nguyen", lifecycle: "L3", quoteCents: 195000, deliveryDate: addDays(nextWeek, 4), acceptedDate: addDays(weekStart, -6), sequence: ["F", "S", "F"], startDate: nextWeek, color: COLORS[2], payments: { p1: { amountCents: 97500, paid: true, paidDate: addDays(weekStart, -6) }, p2: { amountCents: 48750, paid: false, paidDate: null }, p3: { amountCents: 48750, paid: false, paidDate: null } } }),
+        job({ id: "job-scheduled-patel", number: "DR-1054", customerName: "Anita Patel", lifecycle: "L2", quoteCents: 310000, deliveryDate: addDays(inTwo, 3), acceptedDate: addDays(weekStart, -3), sequence: ["F", "SF", "SF", "F"], startDate: addDays(nextWeek, 2), color: COLORS[3], payments: { p1: { amountCents: 155000, paid: true, paidDate: addDays(weekStart, -3) }, p2: { amountCents: 77500, paid: false, paidDate: null }, p3: { amountCents: 77500, paid: false, paidDate: null } } }),
+        job({ id: "job-quote-brooks", number: "DR-1058", customerName: "James Brooks", lifecycle: "L1", quoteCents: 540000, deliveryDate: addDays(inThree, 2), acceptedDate: today, sequence: ["F", "SF", "S", "S", "F"], startDate: null, color: COLORS[4], payments: defaultPayments(540000) }),
+        job({ id: "job-quote-harris", number: "DR-1059", customerName: "Dana Harris", lifecycle: "L1", quoteCents: 165000, deliveryDate: addDays(inTwo, 4), acceptedDate: addDays(today, -1), sequence: ["F", "S", "F"], startDate: null, color: COLORS[5], payments: defaultPayments(165000) })
+      ]
+    };
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.jobs) return parsed;
+      }
+    } catch (e) {}
+    return createSeed(todayISO());
+  }
+  function save(state) {
+    try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch (e) {}
+  }
+  var state = load();
+  ui.anchor = todayISO();
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function flags(job) {
+    var html = '<span class="rp-badge rp-' + job.lifecycle + '">' + LABELS[job.lifecycle] + "</span>";
+    if (isComplete(job)) html += '<span class="rp-badge rp-complete">Complete</span>';
+    else html += isLocked(job) ? '<span class="rp-badge rp-locked">Locked</span>' : '<span class="rp-badge rp-unlocked">Unlocked</span>';
+    if (atRisk(job) && !isComplete(job)) html += '<span class="rp-badge rp-risk">At risk</span>';
+    return '<div class="rp-flags">' + html + "</div>";
+  }
+  function kindLabel(k) { return k === "S" ? "Shop" : k === "F" ? "Field" : "Shop + Field"; }
+  function toast(msg) {
+    var el = root.querySelector("[data-toast]");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("rp-show");
+    clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(function () {
+      el.classList.remove("rp-show");
+      el.textContent = "";
+    }, 5000);
+  }
+  function render() {
+    var today = todayISO();
+    var weekStart = startOfWeek(ui.anchor);
+    var weekDays = [0, 1, 2, 3, 4].map(function (i) { return addDays(weekStart, i); });
+    var occ = occupancy(state.jobs, state.staffCount, state.timeOff, weekStart, addDays(weekStart, 4));
+    var used = 0, avail = 0;
+    weekDays.forEach(function (d) {
+      if (occ[d] && occ[d].workday) { used += occ[d].used; avail += occ[d].available; }
+    });
+    var todayRev = revenueInRange(state.jobs, today, today);
+    var weekRev = revenueInRange(state.jobs, weekStart, today);
+    var monthRev = revenueInRange(state.jobs, startOfMonth(today), today);
+    var todayJobs = jobsOnDate(state.jobs, today);
+    var unscheduled = state.jobs.filter(function (j) { return !isLocked(j) && !j.scheduledDays.length && !isComplete(j); });
+    var risk = state.jobs.filter(function (j) { return atRisk(j) && !isComplete(j); });
+    var unlocked = state.jobs.filter(function (j) { return !isLocked(j) && !isComplete(j); });
+
+    mount.innerHTML =
+      '<div class="rp-hero">' +
+        "<div>" +
+          '<p class="rp-kicker">RefinishPro · Detroit</p>' +
+          '<h1 class="rp-title">Don’t replace. Schedule it.</h1>' +
+          '<p class="rp-lede">Quote-accepted jobs, shop and field capacity, deposits, and delivery dates in one board. ' +
+            esc(formatLong(today)) + " · " + state.staffCount + " craftsmen on the roster.</p>" +
+        "</div>" +
+        '<div class="rp-actions">' +
+          '<button type="button" class="rp-btn rp-btn-outline" data-action="new">New L1 quote</button>' +
+          '<button type="button" class="rp-btn rp-btn-primary" data-action="estimate">Run estimator</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="rp-kpis">' +
+        kpi("Today’s income", money(todayRev.income), money(todayRev.scheduled) + " still scheduled") +
+        kpi("Week-to-date income", money(weekRev.income), money(weekRev.scheduled) + " scheduled this week") +
+        kpi("Month-to-date income", money(monthRev.income), money(monthRev.scheduled) + " scheduled MTD") +
+        kpi("Outstanding scheduled", money(outstanding(state.jobs)), unlocked.length + " unlocked jobs the estimator can move") +
+      "</div>" +
+      '<div class="rp-grid">' +
+        '<div class="rp-card"><h3>Today on the floor</h3>' +
+          (todayJobs.length ? todayJobs.map(function (job) {
+            return '<button type="button" class="rp-job" data-action="open" data-id="' + esc(job.id) + '"><div><div class="rp-job-name">' +
+              esc(job.customerName) + '</div><div class="rp-job-meta">' + esc(job.number) + " · promised " +
+              esc(formatLong(job.deliveryDate)) + "</div></div>" + flags(job) + "</button>";
+          }).join("") : '<p class="rp-empty">No shop or field work is booked today.</p>') +
+        "</div>" +
+        '<div class="rp-stack">' +
+          '<div class="rp-card"><h3>Needs a date</h3>' +
+            (unscheduled.length ? '<ul class="rp-list">' + unscheduled.map(function (job) {
+              return "<li><button type=\"button\" data-action=\"open\" data-id=\"" + esc(job.id) + "\">" +
+                esc(job.customerName) + "</button> · due " + esc(formatLong(job.deliveryDate)) + "</li>";
+            }).join("") + "</ul>" : '<p class="rp-empty">Every unlocked job has a place on the calendar.</p>') +
+          "</div>" +
+          '<div class="rp-card"><h3>At risk of missing D</h3>' +
+            (risk.length ? '<ul class="rp-list">' + risk.map(function (job) {
+              var end = jobEnd(job);
+              return "<li><button type=\"button\" data-action=\"open\" data-id=\"" + esc(job.id) + "\">" +
+                esc(job.customerName) + "</button> · ends " + (end ? esc(formatLong(end)) : "unscheduled") +
+                " / due " + esc(formatLong(job.deliveryDate)) + "</li>";
+            }).join("") + "</ul>" : '<p class="rp-empty">No scheduled jobs currently finish after the promised date.</p>') +
+          "</div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="rp-cal-head"><div><h2 class="rp-cal-title">' + esc(formatShort(weekDays[0])) + " – " +
+        esc(formatShort(weekDays[4])) + '</h2><p class="rp-empty">' + state.staffCount + " staff · " +
+        (avail ? Math.round((used / avail) * 100) : 0) + "% utilized this week · " + used + "/" + avail +
+        " staff-days</p></div>" +
+        '<div class="rp-actions">' +
+          '<button type="button" class="rp-btn rp-btn-outline" data-action="prev">Previous</button>' +
+          '<button type="button" class="rp-btn rp-btn-outline" data-action="today">Today</button>' +
+          '<button type="button" class="rp-btn rp-btn-outline" data-action="next">Next</button>' +
+        "</div></div>" +
+      '<div class="rp-week">' + weekDays.map(function (date) {
+        var day = occ[date];
+        var jobs = jobsOnDate(state.jobs, date);
+        var cls = "rp-day" + (date === today ? " rp-day-today" : "") + (day && day.overstaffed ? " rp-day-over" : "");
+        return '<div class="' + cls + '"><div class="rp-day-wd">' + esc(formatWeekday(date)) +
+          '</div><div class="rp-day-dt">' + esc(formatShort(date)) + "</div>" +
+          (day && day.holiday ? '<p class="rp-empty">' + esc(day.holiday) + " · no production</p>" :
+            '<p class="rp-empty">' + (day ? day.used + " of " + day.available + " staff · " + day.shop + " shop / " + day.field + " field" : "") + "</p>") +
+          (jobs.length ? jobs.map(function (job) {
+            return '<button type="button" class="rp-chip" data-action="open" data-id="' + esc(job.id) +
+              '"><div class="rp-job-name">' + esc(job.customerName) + '</div><div class="rp-job-meta">' +
+              esc(job.number) + '</div><span class="rp-badge rp-' + job.kind + '">' + job.kind + " · " +
+              kindLabel(job.kind) + "</span></button>";
+          }).join("") : (day && !day.holiday ? '<p class="rp-empty" style="margin-top:8px">No jobs booked.</p>' : "")) +
+        "</div>";
+      }).join("") + "</div>" +
+      '<p class="rp-note">Saturdays and Sundays are hidden because production only runs on workdays. Holidays still appear so they can be blocked. This board is built to drop into a Squarespace Code Block.</p>';
+  }
+  function kpi(title, value, hint) {
+    return '<div class="rp-card"><div class="rp-kpi-label">' + esc(title) + '</div><div class="rp-kpi-value">' +
+      esc(value) + '</div><div class="rp-kpi-hint">' + esc(hint) + "</div></div>";
+  }
+  function closeModal() {
+    var m = root.querySelector(".rp-modal-bg") || document.querySelector(".rp-modal-bg");
+    if (m) m.remove();
+  }
+  function openModal(html) {
+    closeModal();
+    var wrap = document.createElement("div");
+    wrap.className = "rp-modal-bg";
+    wrap.innerHTML = '<div class="rp-modal">' + html + "</div>";
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) closeModal(); });
+    root.appendChild(wrap);
+  }
+  function openJob(id) {
+    var job = state.jobs.filter(function (j) { return j.id === id; })[0];
+    if (!job) return;
+    var frozen = isComplete(job);
+    openModal(
+      "<h2>" + esc(job.customerName) + "</h2>" +
+      '<p class="rp-empty">' + esc(job.number) + (job.address ? " · " + esc(job.address) : "") + "</p>" +
+      '<div style="margin:12px 0">' + flags(job) + "</div>" +
+      '<p>Quote ' + money(job.quoteCents) + " · promised " + esc(formatLong(job.deliveryDate)) + "</p>" +
+      "<p>Sequence " + esc(job.sequence.join("-")) + "</p>" +
+      "<p>P1 " + money(job.payments.p1.amountCents) + (job.payments.p1.paid ? " paid" : " unpaid") +
+      " · P2 " + money(job.payments.p2.amountCents) + (job.payments.p2.paid ? " paid" : " unpaid") +
+      " · P3 " + money(job.payments.p3.amountCents) + (job.payments.p3.paid ? " paid" : " unpaid") + "</p>" +
+      (job.notes ? "<p>" + esc(job.notes) + "</p>" : "") +
+      (frozen ? '<p class="rp-note">This job is Complete and cannot be edited.</p>' :
+        '<label class="rp-field"><span>Lifecycle</span><select data-life="' + esc(job.id) + '">' +
+        ORDER.map(function (l) {
+          return '<option value="' + l + '"' + (l === job.lifecycle ? " selected" : "") + ">" + l + " · " + LABELS[l] + "</option>";
+        }).join("") + "</select></label>") +
+      '<div class="rp-modal-actions"><button type="button" class="rp-btn rp-btn-outline" data-action="close">Close</button></div>'
+    );
+    var sel = document.querySelector("[data-life]");
+    if (sel) {
+      sel.addEventListener("change", function () {
+        job.lifecycle = sel.value;
+        save(state);
+        closeModal();
+        render();
+        toast(job.number + " moved to " + LABELS[job.lifecycle]);
+      });
+    }
+  }
+  function openNew() {
+    var today = todayISO();
+    var soon = addDays(today, 14);
+    openModal(
+      "<h2>New L1 quote</h2>" +
+      '<p class="rp-empty">P1/P2/P3 default to 50 / 25 / 25 of the quote.</p>' +
+      '<label class="rp-field"><span>Customer name</span><input data-f="name" placeholder="Customer name" /></label>' +
+      '<label class="rp-field"><span>Quote amount (Q)</span><input data-f="quote" value="2400.00" /></label>' +
+      '<label class="rp-field"><span>Promised delivery (D)</span><input data-f="delivery" type="date" value="' + soon + '" /></label>' +
+      '<label class="rp-field"><span>Shop / field sequence</span><input data-f="seq" value="F-S-F" /></label>' +
+      '<div class="rp-modal-actions">' +
+        '<button type="button" class="rp-btn rp-btn-outline" data-action="close">Cancel</button>' +
+        '<button type="button" class="rp-btn rp-btn-primary" data-action="create">Create job</button>' +
+      "</div>"
+    );
+  }
+  function createJob() {
+    var modal = document.querySelector(".rp-modal");
+    if (!modal) return;
+    var name = (modal.querySelector('[data-f="name"]').value || "").trim();
+    var quote = Math.round(Number(String(modal.querySelector('[data-f="quote"]').value).replace(/[^0-9.]/g, "")) * 100);
+    var delivery = modal.querySelector('[data-f="delivery"]').value;
+    var seqRaw = (modal.querySelector('[data-f="seq"]').value || "F-S-F").toUpperCase();
+    var seq = seqRaw.split(/[-,\s]+/).filter(Boolean).map(function (t) {
+      if (t === "S" || t === "F" || t === "SF" || t === "FS") return t === "FS" ? "SF" : t;
+      return null;
+    }).filter(Boolean);
+    if (!name) { toast("Customer name is required."); return; }
+    if (!(quote > 0)) { toast("Quote must be greater than zero."); return; }
+    if (!seq.length) { toast("Use S, F, or SF in the sequence."); return; }
+    var max = 1000;
+    state.jobs.forEach(function (j) {
+      var m = String(j.number).match(/(\d+)$/);
+      if (m) max = Math.max(max, Number(m[1]));
+    });
+    var job = {
+      id: "job-" + Date.now(),
+      number: "DR-" + (max + 1),
+      customerName: name,
+      phone: "", email: "", address: "", notes: "",
+      lifecycle: "L1",
+      quoteCents: quote,
+      deliveryDate: delivery || addDays(todayISO(), 14),
+      acceptedDate: todayISO(),
+      sequence: seq,
+      payments: defaultPayments(quote),
+      startDate: null,
+      scheduledDays: [],
+      color: COLORS[state.jobs.length % COLORS.length],
+      createdAt: todayISO(),
+      updatedAt: todayISO()
+    };
+    state.jobs.push(job);
+    save(state);
+    closeModal();
+    render();
+    toast(job.number + " saved.");
+  }
+
+  root.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-action]");
+    if (!t) return;
+    var action = t.getAttribute("data-action");
+    if (action === "prev") ui.anchor = addDays(ui.anchor, -7);
+    if (action === "next") ui.anchor = addDays(ui.anchor, 7);
+    if (action === "today") ui.anchor = todayISO();
+    if (action === "estimate") {
+      if (!window.confirm("Reschedule unlocked L1/L2 jobs around locked L3–L5 work?")) return;
+      var result = estimateSchedule(state);
+      state.jobs = result.jobs;
+      save(state);
+      render();
+      toast("Placed " + result.placed + " unlocked job(s) around " + result.skippedLocked + " locked job(s).");
+      return;
+    }
+    if (action === "new") { openNew(); return; }
+    if (action === "create") { createJob(); return; }
+    if (action === "open") { openJob(t.getAttribute("data-id")); return; }
+    if (action === "close") { closeModal(); return; }
+    if (action === "prev" || action === "next" || action === "today") render();
+  });
+
+  render();
+})();
+</script>
+<!-- SQUARESPACE END -->

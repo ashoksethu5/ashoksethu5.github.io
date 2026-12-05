@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RefinishPro Job Scheduler — Wireframes</title>
+  <style>
+    :root { --line: #222; --muted: #666; --fill: #f3f3f3; --note: #1a4a8a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #111;
+      background: #fff;
+    }
+    a { color: inherit; }
+    .page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
+    h1 { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 40px 0 8px; border-top: 2px solid #111; padding-top: 24px; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    p.lead { color: #333; max-width: 720px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
+    nav.toc a {
+      border: 1px solid #111;
+      padding: 6px 10px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .sitemap {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin: 16px 0 8px;
+    }
+    .sitemap .box {
+      border: 1px solid #111;
+      padding: 10px 14px;
+      min-width: 110px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .sitemap .box strong { display: block; }
+    .sitemap .arrow { color: #111; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 12px 0 24px; }
+    th, td { border: 1px solid #111; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eee; }
+    .wf {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
+      align-items: start;
+      margin: 16px 0 8px;
+    }
+    .chrome {
+      border: 2px solid #111;
+      background: #fff;
+    }
+    .chrome-bar {
+      border-bottom: 1px solid #111;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #444;
+      background: #eee;
+    }
+    .screen { min-height: 420px; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #111;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .header .brand { font-weight: 700; }
+    .header nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .header nav span[data-on] { text-decoration: underline; font-weight: 700; }
+    .body { padding: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grow { flex: 1; min-width: 0; }
+    .box {
+      border: 1px dashed #111;
+      padding: 8px;
+      min-height: 36px;
+      font-size: 12px;
+    }
+    .box.solid { border-style: solid; background: #fafafa; }
+    .title { font-size: 18px; font-weight: 700; margin: 4px 0 8px; }
+    .muted { color: #555; font-size: 12px; }
+    .btn {
+      display: inline-block;
+      border: 1px solid #111;
+      padding: 4px 8px;
+      font-size: 11px;
+      background: #fff;
+    }
+    .btn.fill { background: #111; color: #fff; }
+    .kpi { flex: 1; min-width: 120px; min-height: 72px; }
+    .cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .day { min-height: 90px; }
+    .chip { border: 1px solid #111; padding: 2px 4px; margin-top: 4px; font-size: 10px; }
+    .list-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.7fr 0.8fr 1fr 0.8fr;
+      gap: 4px;
+      border-bottom: 1px solid #ccc;
+      padding: 6px 0;
+      font-size: 11px;
+    }
+    .list-row.head { font-weight: 700; border-bottom: 1px solid #111; }
+    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { min-height: 52px; }
+    .field span { display: block; font-size: 10px; color: #555; margin-bottom: 4px; }
+    .field b { display: block; border-bottom: 1px solid #111; height: 18px; }
+    .notes {
+      border: 1px solid var(--note);
+      color: var(--note);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .notes ol { margin: 0; padding-left: 18px; }
+    .notes li { margin: 0 0 6px; }
+    .later { background: #f6f6f6; color: #666; }
+    .tag { font-size: 10px; border: 1px solid #111; padding: 1px 5px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; }
+    .flow .box { min-width: 90px; text-align: center; padding: 8px 6px; }
+    @media (max-width: 860px) {
+      .wf { grid-template-columns: 1fr; }
+      .list-row { grid-template-columns: 1fr 1fr; }
+      .cal { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      nav.toc { display: none; }
+      h2 { break-before: page; }
+      h2:first-of-type { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="meta">RefinishPro · Door Renew Detroit · low-fidelity wireframes · not visual design</p>
+    <h1>Job scheduler wireframes</h1>
+    <p class="lead">
+      Boxes and labels only. Use these to agree on pages, fields, and job flow before any Squarespace or app UI is designed.
+      Gray / dashed = content region. Numbered notes on the right = rules to confirm.
+    </p>
+
+    <nav class="toc">
+      <a href="#map">Sitemap</a>
+      <a href="#flow">Job flow</a>
+      <a href="#board">1. Board</a>
+      <a href="#jobs">2. Jobs</a>
+      <a href="#job">3. Job</a>
+      <a href="#calendar">4. Calendar</a>
+      <a href="#staff">5. Staff</a>
+      <a href="#revenue">6. Revenue</a>
+      <a href="#v1">V1 vs later</a>
+    </nav>
+
+    <h2 id="map">Sitemap</h2>
+    <p class="muted">One internal tool at /jobscheduler. Not the public marketing site.</p>
+    <div class="sitemap">
+      <div class="box"><strong>Board</strong>home</div>
+      <span class="arrow">→</span>
+      <div class="box"><strong>Jobs</strong>list + filters</div>
+      <span class="arrow">→</span>
+      <div class="box"><strong>Job</strong>new / edit</div>
+    </div>
+    <div class="sitemap">
+      <div class="box"><strong>Calendar</strong>week / month</div>
+      <div class="box"><strong>Staff</strong>headcount + time off</div>
+      <div class="box"><strong>Revenue</strong>scheduled vs income</div>
+    </div>
+    <p class="muted">Shared header on every screen: brand, nav, current location.</p>
+
+    <h2 id="flow">Job flow (all screens use this)</h2>
+    <div class="flow">
+      <div class="box solid"><strong>L1</strong>Quote accepted<br>Q, D, P1</div>
+      <span>→</span>
+      <div class="box solid"><strong>L2</strong>Scheduled<br>unlocked</div>
+      <span>→</span>
+      <div class="box solid"><strong>L3</strong>Communicated<br>locked</div>
+      <span>→</span>
+      <div class="box solid"><strong>L4</strong>Started<br>P2 · locked</div>
+      <span>→</span>
+      <div class="box solid"><strong>L5</strong>Completed<br>P3 · locked</div>
+    </div>
+    <p class="muted">A job is in one state at a time. States are updated by hand. L5 + all payments paid = Complete (no more edits). Work sequence example: F-SF-SF-F-F on workdays only.</p>
+
+    <h2 id="board">1. Board (main page)</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">refinishpro.com/jobscheduler</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav>
+              <span data-on>Board</span>
+              <span>Jobs</span>
+              <span>Calendar</span>
+              <span>Staff</span>
+              <span>Revenue</span>
+            </nav>
+          </div>
+          <div class="body">
+            <div class="row" style="justify-content:space-between;align-items:flex-end">
+              <div>
+                <div class="muted">Today’s date · staff on roster</div>
+                <div class="title">Board</div>
+              </div>
+              <div>
+                <span class="btn">New L1 quote</span>
+                <span class="btn fill">Run estimator</span>
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <div class="box solid kpi">Today income<br>Today scheduled</div>
+              <div class="box solid kpi">Week income<br>Week scheduled</div>
+              <div class="box solid kpi">MTD income<br>MTD scheduled</div>
+              <div class="box solid kpi">Outstanding scheduled<br># unlocked jobs</div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <div class="box grow" style="min-height:120px">
+                <strong>Today on the floor</strong>
+                <div class="chip">Job name · L4 · Locked · F or S or SF</div>
+                <div class="chip">Job name · L1 · Unlocked · F</div>
+                <div class="muted">Empty: no work booked today</div>
+              </div>
+              <div class="box" style="width:32%;min-height:120px">
+                <strong>Needs a date</strong>
+                <div class="muted">Unlocked jobs with no calendar days</div>
+                <div class="chip">Customer · due D</div>
+                <strong style="display:block;margin-top:8px">At risk of missing D</strong>
+                <div class="chip">Customer · ends after D</div>
+              </div>
+            </div>
+            <div class="muted" style="margin:10px 0 6px">This week · Mon–Fri only · staff used / staff available</div>
+            <div class="cal">
+              <div class="box day">Mon<br><span class="chip">Job A · F</span></div>
+              <div class="box day">Tue<br><span class="chip">Job A · SF</span></div>
+              <div class="box day">Wed [today]<br><span class="chip">Job A · S</span></div>
+              <div class="box day">Thu<br>Holiday label if blocked</div>
+              <div class="box day">Fri<br><span class="chip">Job B · F</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>Main landing page for the scheduler.</li>
+          <li>Estimator only moves Unlocked (L1/L2). Locked (L3–L5) stay put.</li>
+          <li>Confirm estimator with a dialog before it reshuffles.</li>
+          <li>KPI “Scheduled” = due but not paid. “Income” = marked Paid.</li>
+          <li>Sat/Sun omitted on week board. Holidays still shown as blocked.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="jobs">2. Jobs list</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">/jobscheduler/jobs</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav>
+              <span>Board</span>
+              <span data-on>Jobs</span>
+              <span>Calendar</span>
+              <span>Staff</span>
+              <span>Revenue</span>
+            </nav>
+          </div>
+          <div class="body">
+            <div class="row" style="justify-content:space-between">
+              <div class="title">Jobs</div>
+              <div><span class="btn">Run estimator</span> <span class="btn fill">New L1 quote</span></div>
+            </div>
+            <div class="row" style="margin:8px 0">
+              <div class="box grow">Search: customer, job #, address</div>
+              <span class="btn fill">All</span>
+              <span class="btn">Unlocked</span>
+              <span class="btn">Locked</span>
+              <span class="btn">Complete</span>
+              <span class="btn">At risk</span>
+            </div>
+            <div class="list-row head">
+              <div>Job</div><div>Status</div><div>Quote Q</div><div>Sequence</div><div>On calendar</div><div>Delivery D</div>
+            </div>
+            <div class="list-row">
+              <div>Priya Chen<br>DR-1042</div>
+              <div><span class="tag">L5</span> <span class="tag">Complete</span></div>
+              <div>$2,800</div><div>F-S-S-F</div>
+              <div>Sep 8–11</div><div>Sep 11</div>
+            </div>
+            <div class="list-row">
+              <div>Marcus Owens<br>DR-1048</div>
+              <div><span class="tag">L4</span> <span class="tag">Locked</span></div>
+              <div>$4,200</div><div>F-SF-S-F</div>
+              <div>Sep 14–17</div><div>Sep 18</div>
+            </div>
+            <div class="list-row">
+              <div>Dana Harris<br>DR-1059</div>
+              <div><span class="tag">L1</span> <span class="tag">Unlocked</span></div>
+              <div>$1,650</div><div>F-S-F</div>
+              <div>Unscheduled</div><div>Oct 2</div>
+            </div>
+            <p class="muted">Empty state: no jobs match this filter. Create an L1 quote or clear search.</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>Default sort: promised delivery D, soonest first.</li>
+          <li>Row click → Job screen.</li>
+          <li>Complete = L5 and P1+P2+P3 all Paid.</li>
+          <li>Unlocked = L1 and L2 (estimator may move these).</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="job">3. Job (new and edit)</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">/jobscheduler/jobs/new  ·  /jobscheduler/jobs/[id]</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav><span>Board</span><span data-on>Jobs</span><span>Calendar</span><span>Staff</span><span>Revenue</span></nav>
+          </div>
+          <div class="body">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div class="muted">DR-1060 or “New L1 quote”</div>
+                <div class="title">Customer name</div>
+                <span class="tag">L1 Quote</span> <span class="tag">Unlocked</span>
+              </div>
+              <div><span class="btn">Back to jobs</span> <span class="btn fill">Save</span></div>
+            </div>
+            <div class="muted" style="margin:8px 0">If Complete: banner “No edits. L5 and fully paid.” Hide Save.</div>
+            <div class="row">
+              <div class="box grow">
+                <strong>Customer and quote</strong>
+                <div class="form" style="margin-top:8px">
+                  <div class="field"><span>Customer name</span><b></b></div>
+                  <div class="field"><span>Phone</span><b></b></div>
+                  <div class="field"><span>Email</span><b></b></div>
+                  <div class="field"><span>Address</span><b></b></div>
+                  <div class="field"><span>Quote Q</span><b></b></div>
+                  <div class="field"><span>Promised delivery D</span><b></b></div>
+                  <div class="field"><span>Quote accepted date</span><b></b></div>
+                  <div class="field"><span>Lifecycle L1–L5</span><b></b></div>
+                  <div class="field" style="grid-column:1/-1"><span>Notes</span><b></b></div>
+                </div>
+              </div>
+              <div class="box" style="width:34%">
+                <strong>Payments</strong>
+                <div class="muted">P1 + P2 + P3 = Q</div>
+                <div class="box solid" style="margin-top:6px">P1 Deposit<br>amount · Paid? · Paid date</div>
+                <div class="box solid" style="margin-top:6px">P2 Start<br>amount · Paid? · Paid date</div>
+                <div class="box solid" style="margin-top:6px">P3 Final<br>amount · Paid? · Paid date</div>
+                <div class="muted" style="margin-top:6px">Paid amount is frozen. Paid date cannot be in the future.</div>
+              </div>
+            </div>
+            <div class="box" style="margin-top:8px">
+              <strong>Shop and field plan</strong>
+              <div class="muted">Tokens: S shop · F field · SF both (2 staff that day)</div>
+              <div class="row" style="margin-top:6px">
+                <span class="chip">F</span><span class="chip">S</span><span class="chip">F</span>
+                <span class="btn">Add shop</span><span class="btn">Add field</span><span class="btn">Add SF</span>
+              </div>
+              <div class="form" style="margin-top:8px">
+                <div class="field"><span>First workday (optional)</span><b></b></div>
+                <div class="box solid">Expanded workdays<br>Wed F · Thu S · Fri F<br>(skip weekends + holidays)</div>
+              </div>
+              <div class="muted">Warning if a day needs more staff than available. Allow save anyway.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>New jobs start at L1.</li>
+          <li>Default split 50 / 25 / 25 unless you choose another.</li>
+          <li>Must have a schedule before moving past L1 (L2–L5).</li>
+          <li>Leave first workday blank to let the estimator place it.</li>
+          <li>Locked jobs can still be edited by hand until Complete.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="calendar">4. Calendar</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">/jobscheduler/calendar</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav><span>Board</span><span>Jobs</span><span data-on>Calendar</span><span>Staff</span><span>Revenue</span></nav>
+          </div>
+          <div class="body">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div class="title">Sep 14 – Sep 18</div>
+                <div class="muted">4 staff · % utilized · staff-days used / available</div>
+              </div>
+              <div>
+                <span class="btn fill">Week</span>
+                <span class="btn">Month</span>
+                <span class="btn">&lt;</span>
+                <span class="btn">Today</span>
+                <span class="btn">&gt;</span>
+                <span class="btn fill">Run estimator</span>
+              </div>
+            </div>
+            <div class="cal" style="margin-top:10px">
+              <div class="box day">Mon 14<br>1/4 staff<br><span class="chip">Owens · F · L4 Locked</span></div>
+              <div class="box day">Tue 15<br>2/4 staff<br><span class="chip">Owens · SF</span></div>
+              <div class="box day">Wed 16<br>2/4 staff<br><span class="chip">Owens · S</span><span class="chip">Test · F</span></div>
+              <div class="box day">Thu 17<br>Holiday: if any, “no production”</div>
+              <div class="box day">Fri 18<br>3/4 staff<br><span class="chip">Patel · SF · L2 Unlocked</span></div>
+            </div>
+            <p class="muted">Month view: 7-column grid, weekends muted, holiday name on the cell, job chips with S/F/SF.</p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>Week is the working view. Month is for scanning.</li>
+          <li>Chip click → Job screen.</li>
+          <li>Over-capacity day: flag the cell (too many S+F vs available staff).</li>
+          <li>Available staff = roster minus time off. Holidays = 0.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="staff">5. Staff</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">/jobscheduler/staff</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav><span>Board</span><span>Jobs</span><span>Calendar</span><span data-on>Staff</span><span>Revenue</span></nav>
+          </div>
+          <div class="body">
+            <div class="title">Staff and holidays</div>
+            <div class="row">
+              <div class="box" style="width:28%">
+                <strong>Roster</strong>
+                <div class="field"><span>Total staff</span><b>4</b></div>
+                <div class="muted">All can do S or F, not both the same day. Cannot split one person across S and F.</div>
+              </div>
+              <div class="box grow">
+                <strong>Vacation / sick (bulk range OK)</strong>
+                <div class="form">
+                  <div class="field"><span>Start</span><b></b></div>
+                  <div class="field"><span>End</span><b></b></div>
+                  <div class="field"><span>Staff out</span><b></b></div>
+                  <div class="field"><span>Reason: vacation / sick / other</span><b></b></div>
+                  <div class="field" style="grid-column:1/-1"><span>Note</span><b></b></div>
+                </div>
+                <span class="btn fill" style="margin-top:8px">Add time off</span>
+              </div>
+            </div>
+            <div class="box" style="margin-top:8px">
+              <strong>Upcoming time off</strong>
+              <div class="list-row head" style="grid-template-columns:1.4fr 0.6fr 0.8fr 1fr 0.5fr">
+                <div>Dates</div><div># out</div><div>Reason</div><div>Note</div><div></div>
+              </div>
+              <div class="list-row" style="grid-template-columns:1.4fr 0.6fr 0.8fr 1fr 0.5fr">
+                <div>Sep 24 – Sep 25</div><div>1</div><div>Vacation</div><div>Jordan PTO</div><div>Remove</div>
+              </div>
+            </div>
+            <div class="box" style="margin-top:8px">
+              <strong>US public holidays (blocked, no production)</strong>
+              <div class="row">
+                <div class="chip">Labor Day · date</div>
+                <div class="chip">Thanksgiving · date</div>
+                <div class="chip">Christmas · date</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>V1 is a headcount, not named people.</li>
+          <li>SF on a job day uses 1 shop + 1 field = 2 people.</li>
+          <li>Confirm which federal holidays Detroit actually takes off.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="revenue">6. Revenue</h2>
+    <div class="wf">
+      <div class="chrome">
+        <div class="chrome-bar">/jobscheduler/revenue</div>
+        <div class="screen">
+          <div class="header">
+            <span class="brand">Door Renew · Job Scheduler</span>
+            <nav><span>Board</span><span>Jobs</span><span>Calendar</span><span>Staff</span><span data-on>Revenue</span></nav>
+          </div>
+          <div class="body">
+            <div class="title">Revenue</div>
+            <div class="row" style="margin:8px 0">
+              <span class="btn">Daily</span>
+              <span class="btn fill">Weekly</span>
+              <span class="btn">Month to date</span>
+              <span class="btn">Custom · start / end dates</span>
+            </div>
+            <div class="row">
+              <div class="box solid kpi">Income (paid)</div>
+              <div class="box solid kpi">Scheduled (due, not paid)</div>
+              <div class="box solid kpi">Combined</div>
+            </div>
+            <div class="box" style="margin-top:8px">
+              <strong>By day</strong>
+              <div class="list-row head" style="grid-template-columns:1fr 1fr 1fr">
+                <div>Date</div><div>Income</div><div>Scheduled</div>
+              </div>
+              <div class="list-row" style="grid-template-columns:1fr 1fr 1fr">
+                <div>Sep 16</div><div>$0</div><div>$3,700</div>
+              </div>
+            </div>
+            <div class="box" style="margin-top:8px">
+              <strong>Payment events</strong>
+              <div class="list-row head">
+                <div>Date</div><div>Job</div><div>P1 / P2 / P3</div><div>Type</div><div>Amount</div><div></div>
+              </div>
+              <div class="list-row">
+                <div>Sep 16</div><div>Brooks · DR-1058</div><div>P1</div><div>Scheduled</div><div>$2,700</div><div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <ol>
+          <li>P1 due from L1. P2 due from L4. P3 due from L5. Confirm this.</li>
+          <li>Income dated on Paid Date.</li>
+          <li>Need to confirm which date Scheduled P1/P2/P3 land on (accepted / start / D).</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="v1">What to build first</h2>
+    <table>
+      <thead>
+        <tr><th>V1 (needed to run the shop)</th><th>Later</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Board, Jobs, Job form, Calendar week, Staff headcount + time off, Revenue ranges</td>
+          <td>Weekly revenue optimizer (true packing for max $ / week)</td>
+        </tr>
+        <tr>
+          <td>Manual L1–L5, P1/P2/P3, Paid freeze, locked vs unlocked, basic estimator</td>
+          <td>Named crew, login, shared database, customer-facing schedule email</td>
+        </tr>
+        <tr>
+          <td>US holidays blocked, weekends skipped, S / F / SF sequence</td>
+          <td>Editable holiday list, 2+ shop people on one job-day if needed</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">Open questions that change these wireframes: deposit split, which holidays, whether jobs can skip L2/L3, and what to do if a job cannot meet D.</p>
+  </div>
+</body>
+</html>
