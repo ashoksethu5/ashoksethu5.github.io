@@ -174,6 +174,7 @@
     font-style: italic; font-size: 26px !important;
   }
   .rp-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .rp-cal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
   .rp-day {
     background: var(--rp-paper);
     border: 1px solid var(--rp-line);
@@ -181,6 +182,20 @@
     padding: 14px 12px;
     min-height: 180px;
   }
+  .rp-day:hover { border-color: #c4b4a6; }
+  .rp-place {
+    margin-top: 10px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--rp-burgundy) !important;
+  }
+  .rp-place:hover { text-decoration: underline; }
+  .rp-job-pick {
+    display: block; width: 100%; text-align: left;
+    border: 1px solid var(--rp-line); border-radius: 10px;
+    padding: 10px 12px; margin-top: 8px; background: #fff;
+  }
+  .rp-job-pick:hover { background: var(--rp-wash); }
   .rp-day-today { box-shadow: 0 0 0 2px var(--rp-burgundy); }
   .rp-day-over { box-shadow: 0 0 0 2px #e11d48; }
   .rp-day-wd { font-size: 11px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--rp-muted); }
@@ -226,7 +241,7 @@
   .rp-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
   .rp-note { font-size: 12px !important; color: var(--rp-muted) !important; margin-top: 10px !important; }
   @media (max-width: 960px) {
-    .rp-kpis, .rp-grid, .rp-week { grid-template-columns: 1fr 1fr; }
+    .rp-kpis, .rp-grid, .rp-week, .rp-cal-layout { grid-template-columns: 1fr; }
     .rp-title { font-size: 28px !important; }
   }
   @media (max-width: 680px) {
@@ -261,7 +276,7 @@
   var root = document.getElementById("rp-scheduler");
   if (!root) return;
   var mount = root.querySelector("[data-root]");
-  var STORAGE = "refinishpro-job-scheduler-v1";
+  var STORAGE = "refinishpro-job-scheduler-v2";
   var ORDER = ["L1", "L2", "L3", "L4", "L5"];
   var LABELS = {
     L1: "L1 Quote", L2: "L2 Scheduled", L3: "L3 Communicated",
@@ -594,32 +609,8 @@
     });
     return { jobs: jobs, placed: placed, skippedLocked: skippedLocked, warnings: warnings };
   }
-  function createSeed(today) {
-    var weekStart = startOfWeek(today);
-    var lastWeek = addDays(weekStart, -7);
-    var nextWeek = addDays(weekStart, 7);
-    var inTwo = addDays(weekStart, 14);
-    var inThree = addDays(weekStart, 21);
-    function job(partial) {
-      var base = Object.assign({
-        phone: "", email: "", address: "", notes: "",
-        startDate: null, scheduledDays: [], createdAt: partial.acceptedDate, updatedAt: partial.acceptedDate
-      }, partial);
-      return partial.startDate ? applyStart(base, partial.startDate) : base;
-    }
-    return {
-      version: 1,
-      staffCount: 4,
-      timeOff: [{ id: "off-jordan-thu-fri", startDate: addDays(weekStart, 10), endDate: addDays(weekStart, 11), staffOut: 1, reason: "vacation", note: "Jordan PTO" }],
-      jobs: [
-        job({ id: "job-complete-chen", number: "DR-1042", customerName: "Priya Chen", lifecycle: "L5", quoteCents: 280000, deliveryDate: addDays(lastWeek, 4), acceptedDate: addDays(lastWeek, -10), sequence: ["F", "S", "S", "F"], startDate: lastWeek, color: COLORS[0], payments: { p1: { amountCents: 140000, paid: true, paidDate: addDays(lastWeek, -10) }, p2: { amountCents: 70000, paid: true, paidDate: lastWeek }, p3: { amountCents: 70000, paid: true, paidDate: addDays(lastWeek, 4) } } }),
-        job({ id: "job-started-owens", number: "DR-1048", customerName: "Marcus Owens", lifecycle: "L4", quoteCents: 420000, deliveryDate: addDays(weekStart, 4), acceptedDate: addDays(weekStart, -12), sequence: ["F", "SF", "S", "F"], startDate: weekStart, color: COLORS[1], payments: { p1: { amountCents: 210000, paid: true, paidDate: addDays(weekStart, -12) }, p2: { amountCents: 105000, paid: false, paidDate: null }, p3: { amountCents: 105000, paid: false, paidDate: null } } }),
-        job({ id: "job-locked-nguyen", number: "DR-1051", customerName: "Linh Nguyen", lifecycle: "L3", quoteCents: 195000, deliveryDate: addDays(nextWeek, 4), acceptedDate: addDays(weekStart, -6), sequence: ["F", "S", "F"], startDate: nextWeek, color: COLORS[2], payments: { p1: { amountCents: 97500, paid: true, paidDate: addDays(weekStart, -6) }, p2: { amountCents: 48750, paid: false, paidDate: null }, p3: { amountCents: 48750, paid: false, paidDate: null } } }),
-        job({ id: "job-scheduled-patel", number: "DR-1054", customerName: "Anita Patel", lifecycle: "L2", quoteCents: 310000, deliveryDate: addDays(inTwo, 3), acceptedDate: addDays(weekStart, -3), sequence: ["F", "SF", "SF", "F"], startDate: addDays(nextWeek, 2), color: COLORS[3], payments: { p1: { amountCents: 155000, paid: true, paidDate: addDays(weekStart, -3) }, p2: { amountCents: 77500, paid: false, paidDate: null }, p3: { amountCents: 77500, paid: false, paidDate: null } } }),
-        job({ id: "job-quote-brooks", number: "DR-1058", customerName: "James Brooks", lifecycle: "L1", quoteCents: 540000, deliveryDate: addDays(inThree, 2), acceptedDate: today, sequence: ["F", "SF", "S", "S", "F"], startDate: null, color: COLORS[4], payments: defaultPayments(540000) }),
-        job({ id: "job-quote-harris", number: "DR-1059", customerName: "Dana Harris", lifecycle: "L1", quoteCents: 165000, deliveryDate: addDays(inTwo, 4), acceptedDate: addDays(today, -1), sequence: ["F", "S", "F"], startDate: null, color: COLORS[5], payments: defaultPayments(165000) })
-      ]
-    };
+  function emptyState() {
+    return { version: 2, staffCount: 4, timeOff: [], jobs: [] };
   }
   function load() {
     try {
@@ -629,13 +620,28 @@
         if (parsed && parsed.jobs) return parsed;
       }
     } catch (e) {}
-    return createSeed(todayISO());
+    return emptyState();
   }
   function save(state) {
     try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch (e) {}
   }
   var state = load();
   ui.anchor = todayISO();
+  ui.placingDate = null;
+
+  function movableJobs() {
+    return state.jobs.filter(function (j) { return !isLocked(j) && !isComplete(j); });
+  }
+  function scheduleJob(id, startDate) {
+    var job = state.jobs.filter(function (j) { return j.id === id; })[0];
+    if (!job || isComplete(job) || isLocked(job)) return false;
+    var next = applyStart(job, startDate);
+    if (startDate && next.lifecycle === "L1") next.lifecycle = "L2";
+    next.updatedAt = todayISO();
+    state.jobs = state.jobs.map(function (item) { return item.id === id ? next : item; });
+    save(state);
+    return true;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -677,13 +683,13 @@
     var risk = state.jobs.filter(function (j) { return atRisk(j) && !isComplete(j); });
     var unlocked = state.jobs.filter(function (j) { return !isLocked(j) && !isComplete(j); });
 
+    /* CALENDAR VIEW: week grid + unscheduled list. Click Place a job on a day. */
     mount.innerHTML =
       '<div class="rp-hero">' +
         "<div>" +
           '<p class="rp-kicker">RefinishPro · Detroit</p>' +
-          '<h1 class="rp-title">Don’t replace. Schedule it.</h1>' +
-          '<p class="rp-lede">Quote-accepted jobs, shop and field capacity, deposits, and delivery dates in one board. ' +
-            esc(formatLong(today)) + " · " + state.staffCount + " craftsmen on the roster.</p>" +
+          '<h1 class="rp-title">Board</h1>' +
+          '<p class="rp-lede">' + esc(formatLong(today)) + " · " + state.staffCount + " craftsmen on the roster.</p>" +
         "</div>" +
         '<div class="rp-actions">' +
           '<button type="button" class="rp-btn rp-btn-outline" data-action="new">New L1 quote</button>' +
@@ -734,7 +740,8 @@
         var day = occ[date];
         var jobs = jobsOnDate(state.jobs, date);
         var cls = "rp-day" + (date === today ? " rp-day-today" : "") + (day && day.overstaffed ? " rp-day-over" : "");
-        return '<div class="' + cls + '"><div class="rp-day-wd">' + esc(formatWeekday(date)) +
+        var canPlace = day && day.workday;
+        return '<div class="' + cls + '"' + (canPlace ? ' data-action="place-day" data-date="' + date + '"' : "") + '><div class="rp-day-wd">' + esc(formatWeekday(date)) +
           '</div><div class="rp-day-dt">' + esc(formatShort(date)) + "</div>" +
           (day && day.holiday ? '<p class="rp-empty">' + esc(day.holiday) + " · no production</p>" :
             '<p class="rp-empty">' + (day ? day.used + " of " + day.available + " staff · " + day.shop + " shop / " + day.field + " field" : "") + "</p>") +
@@ -743,10 +750,11 @@
               '"><div class="rp-job-name">' + esc(job.customerName) + '</div><div class="rp-job-meta">' +
               esc(job.number) + '</div><span class="rp-badge rp-' + job.kind + '">' + job.kind + " · " +
               kindLabel(job.kind) + "</span></button>";
-          }).join("") : (day && !day.holiday ? '<p class="rp-empty" style="margin-top:8px">No jobs booked.</p>' : "")) +
+          }).join("") : "") +
+          (jobs.length === 0 && canPlace ? '<p class="rp-empty" style="margin-top:8px">No jobs booked.</p>' : "") +
         "</div>";
       }).join("") + "</div>" +
-      '<p class="rp-note">Saturdays and Sundays are hidden because production only runs on workdays. Holidays still appear so they can be blocked. This board is built to drop into a Squarespace Code Block.</p>';
+      '<p class="rp-note">Saturdays and Sundays stay hidden in week view because production only runs on workdays. Holidays still appear so they can be blocked.</p>';
   }
   function kpi(title, value, hint) {
     return '<div class="rp-card"><div class="rp-kpi-label">' + esc(title) + '</div><div class="rp-kpi-value">' +
@@ -782,8 +790,16 @@
         '<label class="rp-field"><span>Lifecycle</span><select data-life="' + esc(job.id) + '">' +
         ORDER.map(function (l) {
           return '<option value="' + l + '"' + (l === job.lifecycle ? " selected" : "") + ">" + l + " · " + LABELS[l] + "</option>";
-        }).join("") + "</select></label>") +
-      '<div class="rp-modal-actions"><button type="button" class="rp-btn rp-btn-outline" data-action="close">Close</button></div>'
+        }).join("") + "</select></label>" +
+        (isLocked(job)
+          ? '<p class="rp-note">L3–L5 jobs stay locked on the calendar.</p>'
+          : '<label class="rp-field"><span>First workday</span><input data-start type="date" value="' +
+            esc(job.startDate || "") + '" /></label>')) +
+      '<div class="rp-modal-actions">' +
+        (!frozen && !isLocked(job) ? '<button type="button" class="rp-btn rp-btn-outline" data-action="unschedule" data-id="' + esc(job.id) + '">Remove from calendar</button>' : "") +
+        (!frozen && !isLocked(job) ? '<button type="button" class="rp-btn rp-btn-primary" data-action="save-start" data-id="' + esc(job.id) + '">Save on calendar</button>' : "") +
+        '<button type="button" class="rp-btn rp-btn-outline" data-action="close">Close</button>' +
+      "</div>"
     );
     var sel = document.querySelector("[data-life]");
     if (sel) {
@@ -796,6 +812,26 @@
       });
     }
   }
+  function openPlace(date) {
+    ui.placingDate = date;
+    var list = movableJobs();
+    openModal(
+      "<h2>Place a job</h2>" +
+      '<p class="rp-empty">Start work on ' + esc(formatLong(date)) + ". Unlocked L1/L2 jobs can move.</p>" +
+      (list.length
+        ? list.map(function (job) {
+            return '<button type="button" class="rp-job-pick" data-action="place-job" data-id="' + esc(job.id) + '">' +
+              '<div class="rp-job-name">' + esc(job.customerName) + "</div>" +
+              '<div class="rp-job-meta">' + esc(job.number) + (job.scheduledDays.length ? " · now starts " +
+                esc(formatLong(job.startDate || job.scheduledDays[0].date)) : " · not on the calendar") + "</div></button>";
+          }).join("")
+        : '<p class="rp-empty">No unlocked jobs yet. Create a quote first, then place it here.</p>') +
+      '<div class="rp-modal-actions">' +
+        '<button type="button" class="rp-btn rp-btn-outline" data-action="close">Cancel</button>' +
+        '<button type="button" class="rp-btn rp-btn-primary" data-action="new">New quote this day</button>' +
+      "</div>"
+    );
+  }
   function openNew() {
     var today = todayISO();
     var soon = addDays(today, 14);
@@ -803,9 +839,11 @@
       "<h2>New L1 quote</h2>" +
       '<p class="rp-empty">P1/P2/P3 default to 50 / 25 / 25 of the quote.</p>' +
       '<label class="rp-field"><span>Customer name</span><input data-f="name" placeholder="Customer name" /></label>' +
-      '<label class="rp-field"><span>Quote amount (Q)</span><input data-f="quote" value="2400.00" /></label>' +
+      '<label class="rp-field"><span>Quote amount (Q)</span><input data-f="quote" placeholder="0.00" /></label>' +
       '<label class="rp-field"><span>Promised delivery (D)</span><input data-f="delivery" type="date" value="' + soon + '" /></label>' +
       '<label class="rp-field"><span>Shop / field sequence</span><input data-f="seq" value="F-S-F" /></label>' +
+      '<label class="rp-field"><span>First workday (optional)</span><input data-f="start" type="date" value="' +
+        esc(ui.placingDate || "") + '" /></label>' +
       '<div class="rp-modal-actions">' +
         '<button type="button" class="rp-btn rp-btn-outline" data-action="close">Cancel</button>' +
         '<button type="button" class="rp-btn rp-btn-primary" data-action="create">Create job</button>' +
@@ -831,12 +869,13 @@
       var m = String(j.number).match(/(\d+)$/);
       if (m) max = Math.max(max, Number(m[1]));
     });
+    var start = (modal.querySelector('[data-f="start"]') && modal.querySelector('[data-f="start"]').value) || "";
     var job = {
       id: "job-" + Date.now(),
       number: "DR-" + (max + 1),
       customerName: name,
       phone: "", email: "", address: "", notes: "",
-      lifecycle: "L1",
+      lifecycle: start ? "L2" : "L1",
       quoteCents: quote,
       deliveryDate: delivery || addDays(todayISO(), 14),
       acceptedDate: todayISO(),
@@ -848,7 +887,9 @@
       createdAt: todayISO(),
       updatedAt: todayISO()
     };
+    if (start) job = applyStart(job, start);
     state.jobs.push(job);
+    ui.placingDate = null;
     save(state);
     closeModal();
     render();
@@ -874,6 +915,30 @@
     if (action === "new") { openNew(); return; }
     if (action === "create") { createJob(); return; }
     if (action === "open") { openJob(t.getAttribute("data-id")); return; }
+    if (action === "place-day") { openPlace(t.getAttribute("data-date")); return; }
+    if (action === "place-job") {
+      var placed = scheduleJob(t.getAttribute("data-id"), ui.placingDate);
+      closeModal();
+      render();
+      toast(placed ? "Job placed on the calendar." : "That job is locked and cannot move.");
+      return;
+    }
+    if (action === "save-start") {
+      var startInput = document.querySelector("[data-start]");
+      var startVal = startInput && startInput.value ? startInput.value : null;
+      var saved = scheduleJob(t.getAttribute("data-id"), startVal);
+      closeModal();
+      render();
+      toast(saved ? "Calendar updated." : "Locked and complete jobs cannot be moved here.");
+      return;
+    }
+    if (action === "unschedule") {
+      scheduleJob(t.getAttribute("data-id"), null);
+      closeModal();
+      render();
+      toast("Removed from the calendar.");
+      return;
+    }
     if (action === "close") { closeModal(); return; }
     if (action === "prev" || action === "next" || action === "today") render();
   });
