@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Page not found — RefinishPro</title>
-  <meta http-equiv="refresh" content="0; url=./" />
-  <style>
-    body { font-family: Georgia, serif; background: #f6f1ea; color: #1a1412; margin: 0; min-height: 100vh; display: grid; place-items: center; }
-    a { color: #560e10; }
-  </style>
+  <title>RefinishPro Job Scheduler</title>
+  <script>
+    (function () {
+      var parts = location.pathname.replace(/^\//, "").split("/").filter(Boolean);
+      var page = parts[0] || "board";
+      var allowed = { board: 1, jobs: 1, calendar: 1, staff: 1, revenue: 1, notes: 1 };
+      if (!allowed[page]) page = "board";
+      location.replace("/?page=" + encodeURIComponent(page));
+    })();
+  </script>
 </head>
 <body>
-  <p>That page is not on this site. <a href="./">Back to the scheduler</a>.</p>
+  <p>Opening the scheduler…</p>
 </body>
 </html>
